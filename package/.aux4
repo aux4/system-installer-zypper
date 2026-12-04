@@ -1,0 +1,42 @@
+{
+  "scope": "aux4",
+  "name": "system-installer-zypper",
+  "description": "aux4 system installer for zypper (Linux)",
+  "version": "0.1.0",
+  "license": "MIT",
+  "tags": [
+    "aux4",
+    "system-installer",
+    "system-installer-linux",
+    "linux",
+    "zypper",
+    "opensuse",
+    "suse"
+  ],
+  "dependencies": ["aux4/pkger"],
+  "platforms": ["linux"],
+  "profiles": [
+    {
+      "name": "aux4:pkger:system",
+      "commands": [
+        {"name": "zypper", "execute": ["profile:aux4:pkger:system:zypper"], "help": {"text": "Manage zypper packages"}},
+        {"name": "linux", "execute": ["profile:aux4:pkger:system:zypper"], "help": {"text": "Manage zypper packages"}}
+      ]
+    },
+    {
+      "name": "aux4:pkger:system:zypper",
+      "commands": [
+        {
+          "name": "install",
+          "execute": ["zypper --non-interactive install --no-recommends ${package}"],
+          "help": {"text": "Install a zypper package", "variables": [{"name": "package", "text": "Package name", "arg": true}]}
+        },
+        {
+          "name": "uninstall",
+          "execute": ["zypper --non-interactive remove ${package}"],
+          "help": {"text": "Remove a zypper package", "variables": [{"name": "package", "text": "Package name", "arg": true}]}
+        }
+      ]
+    }
+  ]
+}
